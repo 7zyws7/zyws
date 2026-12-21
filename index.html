@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23bdedd9'/%3E%3Cpath d='M9 7h14v18H9zM13 7v18m3-12h4m-4 4h4' stroke='%23182b3e' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<title>스터디데이 | 과제·시험 플래너</title>
+<meta name="description" content="과제와 시험 마감일을 모아 보고, 오늘 할 일부터 차근차근 정리해요.">
+<meta property="og:title" content="스터디데이 | 과제·시험 플래너">
+<meta property="og:description" content="과제와 시험 마감일을 모아 보고, 오늘 할 일부터 차근차근 정리해요.">
+<style>
+/* 색상, 글꼴과 화면 여백을 바꾸려면 이곳을 수정하세요. */
+:root{--navy:#182b3e;--ink:#203449;--muted:#526673;--paper:#f7f7f0;--white:#fff;--line:#dce4e0;--mint:#bdedd9;--green:#216451;--soft:#eaf7ef;--rose:#a34142;--radius:18px;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #208465;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.3;letter-spacing:-.02em}.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.wrap{width:min(1160px,calc(100% - 56px));margin:auto}.skip{position:fixed;left:12px;top:8px;z-index:10;transform:translateY(-150%);background:var(--white);padding:8px 12px}.skip:focus{transform:none}
+.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.header-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative}.brand{display:inline-flex;align-items:center;gap:10px;font-size:21px;font-weight:850;white-space:nowrap}.brand-icon,.tile-icon{display:grid;place-items:center;border-radius:11px;background:var(--mint);width:38px;height:38px;color:var(--navy);flex:none}.nav{display:flex;gap:8px}.nav a{padding:8px 14px;border-radius:9px;font-size:14px;font-weight:700;color:var(--muted)}.nav a:hover,.nav a[aria-current]{background:var(--soft);color:var(--green)}.header-actions,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.btn,.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:7px 13px;font-weight:750;font-size:14px;white-space:nowrap}.btn:hover,.icon-btn:hover{background:#f0f8f4}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn.primary:hover{background:#284860}.btn.mint{background:var(--mint);color:var(--navy);border-color:var(--mint)}.btn.mint:hover{background:#d5f5e7}.icon-btn{width:44px;padding:0}.menu-toggle{display:none}
+main{padding-top:28px}.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#fff;border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,40%);align-items:center;min-height:276px;padding:30px 42px}.hero-copy{z-index:1}.hero .date{display:inline-flex;align-items:center;gap:7px;background:#304458;color:#d6f5e7;border-radius:24px;padding:4px 11px;font-size:12px;font-weight:750}.hero .date .icon{width:15px;height:15px}.hero h1{font-size:clamp(31px,4vw,48px);margin:13px 0 8px}.hero p{color:#d7e3ea;margin-bottom:20px}.hero-art{position:absolute;right:16px;top:0;height:100%;width:42%;max-width:480px}.eyebrow{font-size:13px;font-weight:750;color:var(--green)}
+.overview{margin:26px 0}.section-caption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}.section-caption h2{font-size:20px}.quiet{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{border:1px solid var(--line);background:var(--white);border-radius:14px;text-align:left;padding:13px 14px;display:flex;align-items:center;gap:12px}.stat:hover,.stat[aria-pressed=true]{border-color:#63a78d;background:#f7fcf9}.stat span span{display:block;font-size:13px;color:var(--muted);font-weight:700}.stat strong{font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}.stat strong small{font-size:12px;margin-left:3px}.tile-icon.sky{background:#eaf1f9;color:#355b82}.tile-icon.peach{background:#faede6;color:#93483c}.tile-icon.cream{background:#f9f0da;color:#795a26}
+.workspace{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(320px,1fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.panel h2{font-size:21px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}.heading-group p{margin-top:3px}.side{display:grid;gap:14px}.calendar-title{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:7px 0}.calendar-title h3{font-size:16px}.calendar-title .actions{gap:4px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.weekday{font-size:12px;color:var(--muted);padding-bottom:4px}.day{display:grid;place-items:center;align-content:center;position:relative;min-height:44px;border-radius:9px;border:1px solid transparent;background:transparent;font-size:13px;line-height:1.1;padding:3px;font-variant-numeric:tabular-nums}.day:hover{background:var(--soft)}.day[aria-current=date]{border-color:#85b6a3;font-weight:850}.day[aria-pressed=true]{background:var(--navy);color:white}.day.outside{color:var(--muted)}.dot{position:absolute;bottom:4px;width:5px;height:5px;background:#258062;border-radius:50%}.day[aria-pressed=true] .dot{background:var(--mint)}.cal-foot{margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}.tip{background:#e5f4e9;border:1px solid #d3e8da;border-radius:14px;padding:13px 15px;display:flex;gap:10px;color:#2a604e}.tip strong{font-size:14px}.tip p{font-size:13px;margin-top:2px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}.search{position:relative}.search .icon{position:absolute;left:10px;top:12px;color:var(--muted);pointer-events:none}.search input{padding-left:37px;width:100%}input,select,textarea{min-height:44px;border:1px solid #cbd8d4;border-radius:9px;padding:7px 10px;background:#fff;min-width:0}input::placeholder,textarea::placeholder{color:var(--muted)}input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;min-height:0;flex:none}textarea{resize:vertical}.list-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px;margin:4px 0;border-bottom:1px solid var(--line)}.text-btn{border:0;background:transparent;color:var(--green);font-weight:750;min-height:44px;padding:3px 6px;text-decoration:underline;text-underline-offset:3px}.empty{display:grid;justify-items:center;align-content:center;min-height:242px;text-align:center;padding:16px 8px}.empty .tile-icon{width:54px;height:54px;border-radius:16px;background:var(--soft);margin-bottom:11px;color:var(--green)}.empty .tile-icon .icon{width:26px;height:26px}.empty h3{font-size:17px}.empty p{margin:4px 0 9px}.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.task>input{margin:11px 2px 0 0}.task:last-child{border-bottom:0}.task-title{font-weight:800;font-size:16px}.task.done .task-title{text-decoration:line-through;color:var(--muted)}.task .quiet{display:flex;gap:5px 10px;flex-wrap:wrap}.row-note{white-space:pre-wrap;margin:5px 0;font-size:13px}.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}.badge{font-size:12px;font-weight:750;border-radius:6px;padding:1px 6px;color:var(--green);background:var(--soft)}.badge.urgent{color:var(--rose);background:#fbedeb}.badge.exam{color:#355b82;background:#eaf1f9}.checks{margin-top:7px}.checks summary{cursor:pointer;font-size:13px;color:var(--green);font-weight:750;padding:7px 0}.checks label,.step{display:flex;align-items:center;gap:8px;min-height:35px;font-size:13px}.checks input:checked+span{text-decoration:line-through}.step input{flex:1;width:100%}.task-actions{display:flex;gap:2px}.task-actions .icon-btn{border-color:transparent}
+.footer{margin-top:28px;border-top:1px solid var(--line);padding:16px 0;color:var(--muted);font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px}.modal{width:min(540px,calc(100% - 24px));max-height:calc(100% - 28px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:20px;padding:20px;color:var(--ink);background:#fff}.modal::backdrop{background:#102436a0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fields label{display:grid;gap:3px;font-weight:700;font-size:14px}.full{grid-column:1/-1}.form-end{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.step-list{display:grid;gap:5px}.step-group{border:0;padding:0;margin:9px 0 0;min-width:0}.step-group legend{font-weight:750}.step-group .text-btn{padding-left:0}.notice{margin-top:9px;color:var(--rose);font-size:13px}.toast{position:fixed;z-index:3;bottom:16px;left:50%;transform:translateX(-50%);margin:0;background:var(--navy);color:#fff;border-radius:10px;padding:8px 13px;width:max-content;max-width:calc(100% - 24px);box-shadow:0 4px 18px #182b3e33}.toast:empty{display:none}
+@media(max-width:940px){.workspace{grid-template-columns:minmax(0,1.4fr) minmax(305px,1fr)}.filters{grid-template-columns:1fr 1fr}.search{grid-column:1/-1}.hero{padding-left:28px}}@media(max-width:720px){.wrap{width:calc(100% - 32px)}.workspace{grid-template-columns:minmax(0,1fr)}.header-inner{gap:6px;min-height:62px}.brand{font-size:18px;gap:6px}.brand-icon{width:32px;height:32px}.menu-toggle{display:inline-flex}.nav{display:none;position:absolute;top:100%;right:0;background:white;border:1px solid var(--line);padding:5px;border-radius:10px;box-shadow:0 4px 14px #182b3e15}.nav.open{display:grid}.nav a{min-height:44px}.hero{min-height:244px;grid-template-columns:1fr;padding:23px 18px}.hero-art{right:-8%;width:54%;opacity:.26}.hero p{max-width:32ch}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel{padding:14px}.footer{flex-wrap:wrap}}@media(max-width:390px){.header .primary{padding-inline:8px}.header .primary .icon{display:none}.panel .btn{padding-inline:8px}.stat{padding:9px 7px;gap:7px}.task{gap:5px}.task-actions .icon-btn{width:36px}.fields{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{text-wrap:balance}button,a,input[type=checkbox],summary{touch-action:manipulation}.task{content-visibility:auto;contain-intrinsic-block-size:auto 92px}.calendar-result{display:inline-flex;align-items:center;margin-inline-start:6px;color:var(--green);font-weight:750;text-decoration:underline;text-underline-offset:3px;min-height:28px}
+</style>
+</head>
+<body id="top">
+<!-- 공통 아이콘: 외부 이미지 없이 이 파일 안에서 그려요. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M8 3v18M3 7h4M3 12h4M3 17h4m8-9h4m-4 4h4"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3h.01"/></symbol>
+<symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><rect x="6" y="4" width="14" height="17" rx="2"/><path d="M9 4V2m7 2V2M10 9h6m-6 4h6m-6 4h4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4L4 16Zm10-10 4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="#top"><span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>스터디데이</a>
+  <nav class="nav" id="nav" aria-label="주 메뉴"><a href="#overview" aria-current="location">대시보드</a><a href="#tasks">일정 목록</a><a href="#calendar">캘린더</a></nav>
+  <div class="header-actions"><button class="btn primary" data-add><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>일정 추가</button><button class="icon-btn menu-toggle" id="menu" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <!-- 첫 화면 문구와 장식 그림 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><span class="date"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><time id="today"></time></span><h1 id="hero-title">오늘 할 일부터<br>차근차근.</h1><p>과제와 시험 일정을 모아 보고, 준비할 일을 하나씩 체크해요.</p><button class="btn mint" data-add><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>새 일정 추가</button></div>
+    <svg class="hero-art" viewBox="0 0 430 260" aria-hidden="true">
+      <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#8dc5b6" opacity=".44"/></pattern></defs>
+      <path d="M43 40h345v186H43z" fill="url(#dots)"/><ellipse cx="225" cy="133" rx="173" ry="81" transform="rotate(-16 225 133)" fill="none" stroke="#5e9a91" stroke-dasharray="4 7"/>
+      <g transform="translate(118 49) rotate(-10 94 76)"><rect x="8" y="10" width="191" height="161" rx="17" fill="#0e2031"/><rect width="191" height="161" rx="17" fill="#fff9eb"/><path d="M17 0h157a17 17 0 0 1 17 17v25H0V17A17 17 0 0 1 17 0" fill="#bcebd6"/><path d="M45-8v21m100-21v21" stroke="#203d46" stroke-width="7" stroke-linecap="round"/><path d="M23 63h145M23 86h145M23 110h145m-145 23h145M46 58v81m33-81v81m33-81v81m33-81v81" stroke="#d6ded6"/><rect x="79" y="86" width="33" height="24" rx="5" fill="#a9ddc8"/><path d="m88 98 5 5 10-11" stroke="#296a55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+      <g transform="translate(325 78) rotate(27)"><path d="M0 8a8 8 0 0 1 16 0v93l-8 15-8-15z" fill="#f0ce8b"/><path d="M0 16h16m-8 0v85" stroke="#ac7b45" stroke-width="2"/><path d="m4 108 4 8 4-8" fill="#fff9eb"/></g>
+      <path d="M74 77v24m-12-12h24m274 89v20m-10-10h20" stroke="#bcebd6" stroke-width="2" stroke-linecap="round"/><circle cx="368" cy="61" r="5" fill="#f0ce8b"/><circle cx="92" cy="189" r="4" fill="#bcebd6"/>
+    </svg>
+  </section>
+  <section class="overview" id="overview" aria-labelledby="overview-title"><div class="section-caption"><h2 id="overview-title">일정 한눈에 보기</h2><p class="quiet">카드를 누르면 해당 일정만 볼 수 있어요.</p></div><div class="stats" id="stats"></div></section>
+  <div class="workspace">
+    <section class="panel" id="tasks" aria-labelledby="tasks-title">
+      <div class="panel-head"><div class="heading-group"><h2 id="tasks-title">내 일정</h2><p class="quiet">마감이 가까운 일정부터 살펴봐요.</p></div><button class="btn" data-add><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>일정 추가</button></div>
+      <div class="filters"><div class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" aria-label="일정 검색" placeholder="일정 제목 또는 과목 검색"></div><select id="kind-filter" aria-label="일정 종류"><option value="">모든 종류</option><option>과제</option><option>시험</option></select><select id="status-filter" aria-label="완료 상태"><option value="">모든 상태</option><option value="open">진행 중</option><option value="done">완료</option></select></div>
+      <div class="list-meta"><span class="quiet" id="count" role="status"></span><button class="text-btn" id="reset" hidden>필터 초기화</button></div>
+      <div id="task-list"></div>
+    </section>
+    <aside class="side"><section class="panel" id="calendar" aria-labelledby="calendar-title"><div class="panel-head"><div class="heading-group"><h2 id="calendar-title">캘린더</h2><p class="quiet">날짜를 누르면 해당 날짜의 일정이 보여요.</p></div><button class="btn" id="go-today">오늘</button></div>
+    <div class="calendar-title"><h3 id="month" aria-live="polite"></h3><div class="actions"><button class="icon-btn" id="prev" aria-label="이전 달"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="icon-btn" id="next" aria-label="다음 달"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div><div id="days" class="calendar-grid" role="group" aria-label="날짜 선택"></div><p class="quiet cal-foot" id="calendar-note"></p></section>
+    <div class="tip"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg><div><strong>큰 일정은 작게 나눠봐요</strong><p>일정을 추가할 때 준비 단계를 적어 두면 한 걸음씩 체크할 수 있어요.</p></div></div></aside>
+  </div>
+  <footer class="footer"><span>스터디데이 · 일정은 지금 쓰는 브라우저에만 저장돼요.</span><button class="btn" id="go-top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>맨 위로</button></footer>
+</main>
+<!-- 일정 입력창: 과목·종류·우선순위와 준비 단계를 수정할 수 있어요. -->
+<dialog class="modal" id="editor" aria-labelledby="editor-title"><form id="task-form" autocomplete="off"><div class="panel-head"><h2 id="editor-title">새 일정 추가</h2><button class="icon-btn" type="button" data-close="editor" aria-label="일정 입력창 닫기"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="fields"><label class="full">제목 *<input name="title" maxlength="100" required autofocus placeholder="예: 과학 탐구 보고서"></label><label>과목<input name="subject" maxlength="40" placeholder="예: 과학"></label><label><span id="kind-label">종류</span><select name="kind" aria-labelledby="kind-label"><option>과제</option><option>시험</option></select></label><label>마감일 *<input name="due" type="date" required min="1900-01-01" max="9999-12-31"></label><label><span id="priority-label">우선순위</span><select name="priority" aria-labelledby="priority-label"><option>보통</option><option>높음</option><option>낮음</option></select></label><label class="full">메모<textarea name="note" rows="2" maxlength="1000" placeholder="범위, 제출 방법 등 기억할 내용을 적어요."></textarea></label></div>
+  <fieldset class="step-group"><legend>준비 체크리스트</legend><div class="step-list" id="steps"></div><button class="text-btn" id="add-step" type="button">+ 준비 단계 추가</button></fieldset><p id="form-error" class="notice" role="alert" hidden></p>
+  <div class="form-end"><button class="btn" type="button" data-close="editor">취소</button><button class="btn primary" type="submit">일정 저장</button></div>
+</form></dialog>
+<dialog class="modal" id="confirm" aria-labelledby="confirm-title"><h2 id="confirm-title">일정을 삭제할까요?</h2><p id="delete-note"></p><div class="form-end"><button class="btn" type="button" data-close="confirm" autofocus>취소</button><button class="btn primary" id="delete-task" type="button">삭제하기</button></div></dialog>
+<p class="toast" id="toast" role="status"></p>
+<!-- 동작 코드: 일정 저장, 목록 필터, 달력, 메뉴 -->
+<script>
+'use strict';
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const node = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
+// 이 함수는 아래 코드에 미리 정의된 아이콘 이름만 받습니다. 입력한 글은 textContent로 표시합니다.
+const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const action = (name, label) => { const button = node('button', 'icon-btn'); button.type = 'button'; button.setAttribute('aria-label', label); button.innerHTML = icon(name); return button; };
+const iso = date => `${String(date.getFullYear()).padStart(4,'0')}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+const parse = value => new Date(`${value}T12:00:00`);
+const shift = (date, days) => { const copy = new Date(date); copy.setDate(copy.getDate() + days); return copy; };
+const localDate = new Intl.DateTimeFormat('ko-KR', {year:'numeric',month:'long',day:'numeric',weekday:'long'});
+const shortDate = new Intl.DateTimeFormat('ko-KR', {month:'long',day:'numeric',weekday:'short'});
+const monthText = new Intl.DateTimeFormat('ko-KR', {year:'numeric',month:'long'});
+const number = new Intl.NumberFormat('ko-KR');
+const storageKey = 'studyday-schedules-v1';
+const uid = () => globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+const today = () => iso(new Date());
+const monthOf = date => new Date(date.getFullYear(), date.getMonth(), 1, 12);
+let tasks = [], month = monthOf(new Date()), selectedDay = '', metric = '', editing = '', deleting = '', toastTimer;
+let unavailable = false;
+try { const saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (Array.isArray(saved)) tasks = saved; } catch { unavailable = true; }
+const list = $('#task-list'), editor = $('#editor'), form = $('#task-form'), confirmation = $('#confirm');
+const field = name => form.elements.namedItem(name);
+const openChecks = new Set();
+
+function announce(text) {
+  clearTimeout(toastTimer);
+  $('#toast').textContent = text;
+  toastTimer = setTimeout(() => { $('#toast').textContent = ''; }, 4500);
+}
+function save(next) {
+  try { localStorage.setItem(storageKey, JSON.stringify(next)); }
+  catch { announce('일정을 저장할 수 없어요. 브라우저의 저장 설정이나 남은 공간을 확인해 주세요.'); return false; }
+  tasks = next;
+  return true;
+}
+function update(id, callback) { return save(tasks.map(task => task.id === id ? callback(task) : task)); }
+function addStep(value = '', done = false, focus = false) {
+  const row = node('div', 'step'), input = node('input');
+  input.type = 'text'; input.maxLength = 100; input.value = value; input.name = 'step'; input.placeholder = '예: 자료 찾기'; input.setAttribute('aria-label','준비 단계'); row.dataset.done = String(done);
+  const remove = action('close','준비 단계 제거');
+  remove.onclick = () => { row.remove(); $('#add-step').focus(); };
+  row.append(input, remove); $('#steps').append(row);
+  if (focus) input.focus();
+}
+function showEditor(task) {
+  editing = task?.id || '';
+  form.reset(); field('title').setCustomValidity(''); $('#steps').replaceChildren(); $('#form-error').hidden = true;
+  $('#editor-title').textContent = task ? '일정 수정' : '새 일정 추가';
+  for (const name of ['title','subject','kind','due','priority','note']) {
+    if (task) field(name).value = task[name];
+  }
+  if (!task) field('due').value = selectedDay || today();
+  task?.steps.forEach(step => addStep(step.text, step.done));
+  editor.showModal();
+}
+$$('[data-add]').forEach(button => button.onclick = () => showEditor());
+$$('[data-close]').forEach(button => button.onclick = () => $('#' + button.dataset.close).close());
+$('#add-step').onclick = () => addStep('', false, true);
+field('title').oninput = () => field('title').setCustomValidity('');
+form.onsubmit = event => {
+  event.preventDefault();
+  const title = field('title').value.trim();
+  if (!title) { field('title').setCustomValidity('일정 제목을 입력해 주세요.'); field('title').reportValidity(); return; }
+  const previous = tasks.find(task => task.id === editing);
+  const task = {...previous, id: editing || uid(), title, doneAt: previous?.doneAt || '', steps: $$('.step',form).map(row => ({text:$('input',row).value.trim(),done:row.dataset.done === 'true'})).filter(step => step.text)};
+  for (const name of ['subject','kind','due','priority','note']) task[name] = field(name).value.trim();
+  if (!save(editing ? tasks.map(item => item.id === editing ? task : item) : [...tasks,task])) {
+    $('#form-error').textContent = '저장하지 못했어요. 브라우저가 이 페이지의 저장을 허용하는지 확인해 주세요.'; $('#form-error').hidden = false; return;
+  }
+  const wasEditing = Boolean(editing);
+  editor.close();
+  if (!wasEditing || !matches(task)) clearFilters();
+  month = monthOf(parse(task.due)); render();
+  focusTask(task.id, wasEditing ? '[data-edit]' : 'input');
+  announce(wasEditing ? '일정을 수정했어요.' : '일정을 추가했어요.');
+};
+function focusTask(id, selector) { const row = $$('.task', list).find(el => el.dataset.id === id); (row?.querySelector(selector) || $('#tasks [data-add]')).focus(); }
+$('#delete-task').onclick = () => {
+  if (!save(tasks.filter(task => task.id !== deleting))) { $('#delete-note').textContent = '삭제하지 못했어요. 브라우저의 저장 설정을 확인하고 다시 시도해 주세요.'; return; }
+  confirmation.close(); openChecks.delete(deleting); render(); $('#tasks [data-add]').focus(); announce('일정을 삭제했어요.');
+};
+
+// 목록, 현황, 달력에서 사용하는 조건은 여기서 정의합니다.
+const filters = ['#search','#kind-filter','#status-filter'];
+const metrics = [
+  {key:'today', label:'오늘 마감', icon:'cal', tone:'', test:(task,date) => !task.doneAt && task.due === date},
+  {key:'soon', label:'다가오는 7일', icon:'clock', tone:'sky', test:(task,date) => !task.doneAt && task.due > date && task.due <= iso(shift(parse(date),7))},
+  {key:'late', label:'기한 지남', icon:'alert', tone:'peach', test:(task,date) => !task.doneAt && task.due < date},
+  {key:'finished', label:'이번 주 완료', icon:'done', tone:'cream', test:(task,date) => { const day = parse(date); return Boolean(task.doneAt && task.doneAt >= iso(shift(day,-((day.getDay()+6)%7))) && task.doneAt <= date); }}
+];
+const statButtons = metrics.map(item => {
+  const button = node('button','stat');
+  button.innerHTML = `<span class="tile-icon ${item.tone}">${icon(item.icon)}</span><span><span>${item.label}</span><strong></strong></span>`;
+  button.onclick = () => {
+    const next = metric === item.key ? '' : item.key;
+    clearFilters(); metric = next; render();
+    if (next) document.getElementById('tasks').scrollIntoView({block:'start'});
+  };
+  $('#stats').append(button);
+  return button;
+});
+function clearFilters() { selectedDay = ''; metric = ''; filters.forEach(selector => { $(selector).value = ''; }); }
+function matches(task) {
+  const query = $('#search').value.trim().toLocaleLowerCase('ko-KR');
+  const kind = $('#kind-filter').value, status = $('#status-filter').value;
+  return (!query || `${task.title} ${task.subject}`.toLocaleLowerCase('ko-KR').includes(query)) && (!kind || task.kind === kind) &&
+    (!status || (status === 'done') === Boolean(task.doneAt)) && (!selectedDay || task.due === selectedDay) &&
+    (!metric || metrics.find(item => item.key === metric).test(task,today()));
+}
+function dueLabel(task) {
+  if (task.doneAt) return '완료';
+  if (task.due === today()) return '오늘 마감';
+  const diff = Math.round((parse(task.due) - parse(today())) / 86400000);
+  return diff < 0 ? `기한 ${number.format(-diff)}일 지남` : `마감까지 ${number.format(diff)}일`;
+}
+function taskRow(task) {
+  const row = node('article', `task${task.doneAt ? ' done' : ''}`); row.dataset.id = task.id;
+  const check = node('input'); check.type = 'checkbox'; check.checked = Boolean(task.doneAt); check.setAttribute('aria-label',`${task.title} 완료`);
+  check.onchange = () => {
+    const doneAt = check.checked ? today() : '';
+    if (!update(task.id, item => ({...item,doneAt}))) { check.checked = Boolean(task.doneAt); return; }
+    render(); focusTask(task.id,'input'); announce(doneAt ? '완료로 표시했어요.' : '진행 중으로 되돌렸어요.');
+  };
+  const content = node('div'), title = node('h3','task-title',task.title), detail = node('p','quiet');
+  const date = node('time','',shortDate.format(parse(task.due))); date.dateTime = task.due;
+  if (task.subject) detail.append(node('span','',task.subject));
+  detail.append(date);
+  const badges = node('div','badges'); badges.append(node('span',`badge${task.kind === '시험' ? ' exam' : ''}`,task.kind));
+  badges.append(node('span',`badge${!task.doneAt && task.due < today() ? ' urgent' : ''}`,dueLabel(task)));
+  if (task.priority !== '보통') badges.append(node('span',`badge${task.priority === '높음' ? ' urgent' : ''}`,`우선순위 ${task.priority}`));
+  if (task.example) badges.append(node('span','badge','예시'));
+  content.append(title, detail, badges);
+  if (task.note) content.append(node('p','row-note',task.note));
+  if (task.steps.length) {
+    const steps = node('details','checks'), summary = node('summary'); steps.open = openChecks.has(task.id);
+    const countSteps = data => `준비 단계 ${data.filter(step => step.done).length}/${data.length}`;
+    summary.textContent = countSteps(task.steps); steps.append(summary);
+    steps.ontoggle = () => { if (steps.isConnected) { if (steps.open) openChecks.add(task.id); else openChecks.delete(task.id); } };
+    task.steps.forEach((item,index) => {
+      const label = node('label'), sub = node('input'); sub.type = 'checkbox'; sub.checked = item.done;
+      sub.onchange = () => {
+        if (update(task.id, current => ({...current,steps:current.steps.map((step,i) => i === index ? {...step,done:sub.checked} : step)}))) summary.textContent = countSteps(tasks.find(current => current.id === task.id).steps);
+        else sub.checked = tasks.find(current => current.id === task.id).steps[index].done;
+      };
+      label.append(sub,node('span','',item.text)); steps.append(label);
+    });
+    content.append(steps);
+  }
+  const actions = node('div','task-actions'), edit = action('edit',`${task.title} 수정`), remove = action('trash',`${task.title} 삭제`);
+  edit.dataset.edit = ''; edit.onclick = () => showEditor(tasks.find(item => item.id === task.id));
+  remove.onclick = () => { deleting = task.id; $('#delete-note').textContent = `“${task.title}” 일정과 준비 단계가 삭제돼요.`; confirmation.showModal(); };
+  actions.append(edit,remove); row.append(check,content,actions); return row;
+}
+// 예시 값은 처음부터 저장하지 않아요. ‘예시 불러오기’를 눌렀을 때만 추가합니다.
+function loadExamples() {
+  if (tasks.length) return;
+  const base = parse(today());
+  const sample = (title, subject, kind, offset, priority, note, labels, done = false) => ({id:uid(),title,subject,kind,due:iso(shift(base,offset)),priority,note,example:true,doneAt:done ? today() : '',steps:labels.map(text => ({text,done}))});
+  const examples = [
+    sample('수학 문제 풀이','수학','과제',0,'높음','교과서 연습문제를 풀고 틀린 문항을 표시해요.',['문제 풀기','오답 확인']),
+    sample('영어 단어 시험','영어','시험',3,'보통','시험 범위를 나눠서 하루에 한 번씩 복습해요.',['단어 암기','혼자 시험 보기']),
+    sample('과학 탐구 보고서','과학','과제',-1,'높음','실험 과정과 관찰한 내용을 정리해요.',['관찰 기록 정리','보고서 작성']),
+    sample('독서 활동 기록','국어','과제',-2,'낮음','인상 깊었던 문장과 이유를 적어요.',['문장 고르기','감상 정리'],true)
+  ];
+  if (!save(examples)) return;
+  clearFilters(); month = monthOf(base); render(); focusTask(examples[0].id,'input'); announce('예시 일정 4개를 불러왔어요.');
+}
+function renderList() {
+  const results = tasks.filter(matches).sort((a,b) => a.due.localeCompare(b.due) || ['높음','보통','낮음'].indexOf(a.priority) - ['높음','보통','낮음'].indexOf(b.priority) || a.title.localeCompare(b.title,'ko'));
+  const prefix = selectedDay ? shortDate.format(parse(selectedDay)) : metrics.find(item => item.key === metric)?.label;
+  $('#count').textContent = `${prefix ? `${prefix} · ` : ''}${number.format(results.length)}개 일정`;
+  $('#reset').hidden = !(prefix || filters.some(selector => $(selector).value));
+  if (results.length) { list.replaceChildren(...results.map(taskRow)); return; }
+  const empty = node('div','empty'), badge = node('span','tile-icon'); badge.innerHTML = icon('list');
+  empty.append(badge,node('h3','',tasks.length ? '조건에 맞는 일정이 없어요' : '아직 등록된 일정이 없어요'));
+  empty.append(node('p','quiet',tasks.length ? '검색어나 필터를 바꿔 다시 찾아보세요.' : '과제나 시험 날짜를 등록해 시작해 보세요.'));
+  if (!tasks.length) { const example = node('button','text-btn','예시 불러오기'); example.onclick = loadExamples; empty.append(example); }
+  list.replaceChildren(empty);
+}
+function renderCalendar(focusDay = '') {
+  $('#month').textContent = monthText.format(month);
+  const start = shift(month,-month.getDay());
+  const counts = new Map(); tasks.forEach(task => counts.set(task.due,(counts.get(task.due)||0)+1));
+  const labels = [...'일월화수목금토'].map(day => node('span','weekday',day));
+  const dayButtons = Array.from({length:42},(_,index) => {
+    const date = shift(start,index), key = iso(date), count = counts.get(key) || 0;
+    const button = node('button',`day${date.getMonth() !== month.getMonth() ? ' outside' : ''}`,date.getDate());
+    button.type = 'button'; button.dataset.date = key; button.setAttribute('aria-label',`${localDate.format(date)}, 일정 ${number.format(count)}개`);
+    button.setAttribute('aria-pressed',String(key === selectedDay));
+    if (key === today()) button.setAttribute('aria-current','date');
+    if (count) { const dot = node('span','dot'); dot.setAttribute('aria-hidden','true'); button.append(dot); }
+    button.onclick = () => { const next = selectedDay === key ? '' : key; clearFilters(); selectedDay = next; month = monthOf(date); render(key); };
+    button.onkeydown = event => {
+      const amount = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[event.key];
+      if (!amount) return;
+      event.preventDefault(); const next = shift(date,amount); month = monthOf(next); renderCalendar(iso(next));
+    };
+    return button;
+  });
+  const preferred = focusDay || selectedDay || today();
+  const active = dayButtons.find(button => button.dataset.date === preferred) || dayButtons.find(button => !button.classList.contains('outside'));
+  dayButtons.forEach(button => { button.tabIndex = button === active ? 0 : -1; });
+  $('#days').replaceChildren(...labels,...dayButtons);
+  const note = $('#calendar-note');
+  note.textContent = selectedDay ? `${shortDate.format(parse(selectedDay))} · 일정 ${number.format(counts.get(selectedDay) || 0)}개` : '날짜 아래의 민트색 점은 일정이 있다는 뜻이에요.';
+  if (selectedDay) { const link = node('a','calendar-result','목록 보기'); link.href = '#tasks'; link.onclick = () => { $('#tasks').tabIndex = -1; $('#tasks').focus({preventScroll:true}); }; note.append(link); }
+  if (focusDay) active.focus({preventScroll:true});
+}
+function render(focusDay) {
+  const current = today(); $('#today').dateTime = current; $('#today').textContent = localDate.format(parse(current));
+  statButtons.forEach((button,index) => {
+    const item = metrics[index]; button.setAttribute('aria-pressed', String(metric === item.key));
+    $('strong',button).replaceChildren(number.format(tasks.filter(task => item.test(task,current)).length),node('small','','건'));
+  });
+  renderList(); renderCalendar(focusDay);
+}
+$('#search').oninput = renderList;
+$('#kind-filter').onchange = $('#status-filter').onchange = renderList;
+$('#reset').onclick = () => { clearFilters(); render(); $('#search').focus(); };
+const moveMonth = offset => { month = new Date(month.getFullYear(),month.getMonth()+offset,1,12); renderCalendar(); };
+$('#prev').onclick = () => moveMonth(-1);
+$('#next').onclick = () => moveMonth(1);
+$('#go-today').onclick = () => { clearFilters(); selectedDay = today(); month = monthOf(new Date()); render(); };
+
+const menu = $('#menu'), nav = $('#nav');
+function toggleMenu(open) { nav.classList.toggle('open',open); menu.setAttribute('aria-expanded',String(open)); menu.setAttribute('aria-label',open ? '메뉴 닫기' : '메뉴 열기'); menu.innerHTML = icon(open ? 'close' : 'menu'); }
+function syncNav() { const hash = location.hash; $$('a',nav).forEach(link => { if (link.hash === hash || (link.hash === '#overview' && !['#tasks','#calendar'].includes(hash))) link.setAttribute('aria-current','location'); else link.removeAttribute('aria-current'); }); }
+menu.onclick = () => toggleMenu(!nav.classList.contains('open'));
+$$('a',nav).forEach(link => link.addEventListener('click',() => {
+  toggleMenu(false);
+  const section = $(link.hash); section.setAttribute('tabindex','-1'); section.focus({preventScroll:true});
+}));
+document.addEventListener('keydown',event => { if (event.key === 'Escape' && nav.classList.contains('open')) { toggleMenu(false); menu.focus(); } });
+document.addEventListener('click',event => { const path = event.composedPath(); if (!path.includes(nav) && !path.includes(menu) && nav.classList.contains('open')) toggleMenu(false); });
+window.addEventListener('hashchange',syncNav);
+$('#go-top').onclick = () => { $('.brand').focus({preventScroll:true}); window.scrollTo({top:0}); };
+syncNav(); render();
+if (unavailable) announce('저장된 일정을 읽지 못했어요. 브라우저의 저장 설정을 확인해 주세요.');
+</script>
+</body>
+</html>
